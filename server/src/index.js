@@ -3,6 +3,8 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import { logger } from './utils/logger.js';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { rateLimiter, aiRateLimiter } from './middleware/rateLimit.js';
 
 // Import routes
 import queryRoutes from './routes/query.routes.js';
@@ -21,7 +23,8 @@ app.use(cors({
   origin: process.env.CLIENT_URL || 'http://localhost:5173',
   credentials: true
 }));
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
+app.use(rateLimiter()); // General rate limiting
 
 // Request logging
 app.use((req, res, next) => {
@@ -29,26 +32,27 @@ app.use((req, res, next) => {
   next();
 });
 
-// Routes
-app.use('/api/query', queryRoutes);
+// Routes (with AI rate limiting on query endpoints)
+app.use('/api/query', aiRateLimiter, queryRoutes);
 app.use('/api/customers', customerRoutes);
-app.use('/api/emails', emailRoutes);
+app.use('/api/emails', aiRateLimiter, emailRoutes);
 app.use('/api/analytics', analyticsRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
-});
-
-// Error handling middleware
-app.use((err, req, res, next) => {
-  logger.error(err.stack);
-  res.status(500).json({
-    success: false,
-    message: 'Internal server error',
-    error: process.env.NODE_ENV === 'development' ? err.message : undefined
+  res.json({ 
+    status: 'ok', 
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    environment: process.env.NODE_ENV || 'development'
   });
 });
+
+// 404 handler
+app.use(notFoundHandler);
+
+// Error handling middleware
+app.use(errorHandler);
 
 // Connect to MongoDB and start server
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/smart-crm')
