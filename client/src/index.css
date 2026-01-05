@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #0f172a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Animation classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading spinner */
+.spinner {
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Chat message styles */
+.chat-message {
+  @apply p-4 rounded-lg mb-3;
+}
+
+.chat-message.user {
+  @apply bg-primary-600 ml-12;
+}
+
+.chat-message.assistant {
+  @apply bg-slate-800 mr-12;
+}
+
+/* Table styles */
+.data-table {
+  @apply w-full text-sm;
+}
+
+.data-table th {
+  @apply px-4 py-3 text-left font-semibold text-slate-300 bg-slate-800/50 border-b border-slate-700;
+}
+
+.data-table td {
+  @apply px-4 py-3 border-b border-slate-800;
+}
+
+.data-table tr:hover td {
+  @apply bg-slate-800/30;
+}
+
+/* Risk score colors */
+.risk-high {
+  @apply text-red-400 bg-red-500/10;
+}
+
+.risk-medium {
+  @apply text-yellow-400 bg-yellow-500/10;
+}
+
+.risk-low {
+  @apply text-green-400 bg-green-500/10;
+}
+
+/* Button styles */
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 flex items-center gap-2;
+}
+
+.btn-primary {
+  @apply bg-primary-600 hover:bg-primary-700 text-white;
+}
+
+.btn-secondary {
+  @apply bg-slate-700 hover:bg-slate-600 text-white;
+}
+
+.btn-danger {
+  @apply bg-red-600 hover:bg-red-700 text-white;
+}
+
+.btn-success {
+  @apply bg-green-600 hover:bg-green-700 text-white;
+}
+
+/* Card styles */
+.card {
+  @apply bg-slate-800/50 border border-slate-700 rounded-xl p-6;
+}
+
+/* Input styles */
+.input {
+  @apply w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+}
+
+/* Badge styles */
+.badge {
+  @apply px-2 py-1 text-xs font-medium rounded-full;
+}
+
+.badge-enterprise {
+  @apply bg-purple-500/20 text-purple-400;
+}
+
+.badge-mid-market {
+  @apply bg-blue-500/20 text-blue-400;
+}
+
+.badge-small-business {
+  @apply bg-green-500/20 text-green-400;
+}
+
+.badge-startup {
+  @apply bg-orange-500/20 text-orange-400;
+}
